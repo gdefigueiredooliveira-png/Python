@@ -1,0 +1,11 @@
+from math import radians, sin, cos, tan
+# numero = float(input('Digite um Número: '))
+# raiz = math.sqrt(numero)
+# print('Raiz Quadrada: ',raiz)
+angulo = float(input('Digite o Angulo: '))
+seno = sin(radians(angulo))
+print('O Angulo de {} tem o SENO de {:.2}',format ,{angulo, seno})
+cosseno = cos(radians(angulo))
+print('O Angulo de {} tem o COSSENO de {:.2}',format ,{angulo, cosseno})
+tangente = tan(radians(angulo))
+print('O Angulo de {} tem a TANGENTE de {:.2}',format ,{angulo, tangente})

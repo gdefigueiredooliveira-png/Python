@@ -1,0 +1,92 @@
+salario = int(input("Salario= "))
+imposto = float(input("Digite o Imposto= "))
+print (salario-imposto)
+
+# Simulador de loja simples (substitui o conteúdo anterior)
+
+products = {
+    1: ("Maçã", 1.50),
+    2: ("Pão", 2.00),
+    3: ("Leite", 4.50),
+    4: ("Chocolate", 6.00),
+    5: ("Arroz 1kg", 8.00)
+}
+
+cart = {}
+
+def mostrar_produtos():
+    print("\nProdutos disponíveis:")
+    for pid, (nome, preco) in products.items():
+        print(f"{pid}: {nome} - R$ {preco:.2f}")
+
+def adicionar_ao_carrinho():
+    try:
+        pid = int(input("Digite o ID do produto para adicionar: "))
+        if pid not in products:
+            print("Produto inválido.")
+            return
+        quantidade = int(input("Quantidade: "))
+        if quantidade <= 0:
+            print("Quantidade deve ser maior que zero.")
+            return
+        cart[pid] = cart.get(pid, 0) + quantidade
+        print("Adicionado ao carrinho.")
+    except ValueError:
+        print("Entrada inválida.")
+
+def ver_carrinho():
+    if not cart:
+        print("\nCarrinho vazio.")
+        return
+    print("\nItens no carrinho:")
+    total = 0.0
+    for pid, qty in cart.items():
+        nome, preco = products[pid]
+        subtotal = preco * qty
+        total += subtotal
+        print(f"{nome} x{qty} - R$ {subtotal:.2f}")
+    print(f"Total: R$ {total:.2f}")
+
+def finalizar_compra():
+    if not cart:
+        print("Carrinho vazio.")
+        return
+    total = sum(products[pid][1] * qty for pid, qty in cart.items())
+    print(f"Total a pagar: R$ {total:.2f}")
+    try:
+        pago = float(input("Valor pago: R$ "))
+        if pago < total:
+            print("Valor insuficiente.")
+            return
+        troco = pago - total
+        print(f"Pagamento realizado. Troco: R$ {troco:.2f}")
+        cart.clear()
+    except ValueError:
+        print("Entrada inválida.")
+
+def menu():
+    while True:
+        print("\n--- Simulador de Loja ---")
+        print("1 - Mostrar produtos")
+        print("2 - Adicionar ao carrinho")
+        print("3 - Ver carrinho")
+        print("4 - Finalizar compra")
+        print("5 - Sair")
+        escolha = input("Escolha: ").strip()
+        if escolha == "1":
+            mostrar_produtos()
+        elif escolha == "2":
+            mostrar_produtos()
+            adicionar_ao_carrinho()
+        elif escolha == "3":
+            ver_carrinho()
+        elif escolha == "4":
+            finalizar_compra()
+        elif escolha == "5":
+            print("Saindo.")
+            break
+        else:
+            print("Opção inválida.")
+
+if __name__ == "__main__":
+    menu()
